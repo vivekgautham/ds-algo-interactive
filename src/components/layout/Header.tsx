@@ -8,6 +8,7 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import { Link as RouterLink } from "react-router-dom";
 import { APP_NAME } from "../../constants/version";
 import AppVersionBadge from "./AppVersionBadge";
@@ -23,10 +24,11 @@ export default function Header() {
         top: 0,
         zIndex: 1100,
         backdropFilter: "blur(14px)",
-        backgroundColor: "rgba(15, 23, 42, 0.72)",
+        backgroundColor: alpha(theme.palette.background.default, 0.8),
         borderBottom: "1px solid",
         borderColor: "divider",
         color: "text.primary",
+        transition: "background-color 0.3s ease, border-color 0.3s ease",
       }}
     >
       <Container maxWidth="lg">

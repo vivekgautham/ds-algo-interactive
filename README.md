@@ -10,8 +10,8 @@ An interactive visual GUI for exploring Data Structures and Algorithms.
 - **Build Tool:** [Vite](https://vitejs.dev/)
 - **UI Components & Styling:** [Material UI (MUI v7)](https://mui.com/), [Emotion](https://emotion.sh/)
 - **Data Fetching & State:** [TanStack React Query](https://tanstack.com/query/latest)
-- **Routing:** [React Router v6](https://reactrouter.com/)
-- **Code Quality:** [ESLint](https://eslint.org/), [Prettier](https://prettier.io/), [Husky](https://typicode.github.io/husky/), [Lint-Staged](https://github.com/lint-staged/lint-staged), [Commitlint](https://commitlint.js.org/)
+- **Routing:** [React Router v7](https://reactrouter.com/)
+- **Code Quality:** [ESLint](https://eslint.org/), [Prettier](https://prettier.io/), [Pre-Commit](https://pre-commit.com/), [Commitlint](https://commitlint.js.org/)
 
 ---
 

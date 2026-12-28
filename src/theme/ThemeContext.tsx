@@ -1,5 +1,11 @@
 import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import {
   COLOR_THEMES,
   ColorThemeDefinition,
@@ -57,6 +63,15 @@ export function ThemeContextProvider({
 
   const currentColorTheme = COLOR_THEMES[colorId] || COLOR_THEMES.ocean;
   const theme = useMemo(() => getTheme(colorId), [colorId]);
+
+  useEffect(() => {
+    document.documentElement.style.backgroundColor =
+      currentColorTheme.darkBg.default;
+    const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute("content", currentColorTheme.darkBg.default);
+    }
+  }, [currentColorTheme]);
 
   return (
     <ThemeContext.Provider

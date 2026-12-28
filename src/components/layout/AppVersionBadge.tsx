@@ -79,7 +79,7 @@ export default function AppVersionBadge({
               </Box>
               <Box
                 sx={{
-                  color: "rgba(255, 255, 255, 0.6)",
+                  color: "text.secondary",
                   fontSize: "0.68rem",
                   mt: 0.25,
                 }}
@@ -165,6 +165,7 @@ export default function AppVersionBadge({
           return (
             <MenuItem
               key={themeItem.id}
+              selected={isSelected}
               onClick={() => handleSelectColor(themeItem.id)}
               sx={{
                 borderRadius: 2,

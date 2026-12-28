@@ -413,6 +413,20 @@ export const getTheme = (colorId: ThemeColorId = "ocean") => {
           },
         },
       },
+      MuiTooltip: {
+        styleOverrides: {
+          tooltip: {
+            backgroundColor: bg.paper,
+            color: "#f8fafc",
+            border: `1px solid ${bg.divider}`,
+            backdropFilter: "blur(12px)",
+            borderRadius: 8,
+          },
+          arrow: {
+            color: bg.paper,
+          },
+        },
+      },
     },
   });
 };

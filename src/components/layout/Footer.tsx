@@ -6,7 +6,9 @@ import {
   Stack,
   Tooltip,
   Typography,
+  useTheme,
 } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import {
   APP_NAME,
   APP_VERSION,
@@ -15,6 +17,8 @@ import {
 } from "../../constants/version";
 
 export default function Footer() {
+  const theme = useTheme();
+
   return (
     <Box
       component="footer"
@@ -22,9 +26,10 @@ export default function Footer() {
         mt: "auto",
         borderTop: "1px solid",
         borderColor: "divider",
-        backgroundColor: "rgba(15, 23, 42, 0.55)",
+        backgroundColor: alpha(theme.palette.background.paper, 0.55),
         backdropFilter: "blur(12px)",
         py: 3,
+        transition: "background-color 0.3s ease, border-color 0.3s ease",
       }}
     >
       <Container maxWidth="lg">
@@ -44,7 +49,8 @@ export default function Footer() {
             <Link
               href={REPO_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+              aria-label="View source on GitHub"
               sx={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -68,7 +74,7 @@ export default function Footer() {
                 </Box>
                 <Box
                   sx={{
-                    color: "rgba(255, 255, 255, 0.65)",
+                    color: "text.secondary",
                     fontSize: "0.68rem",
                     mt: 0.25,
                   }}

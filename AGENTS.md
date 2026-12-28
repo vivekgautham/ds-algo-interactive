@@ -10,7 +10,7 @@
 
 ## Verification Checklist
 
-- **Verification on every change**: Run `npm run format`, `npm run lint` (`--max-warnings 0`), and `npm run build` (`tsc && vite build`).
+- **Verification on every change**: Run `npm run format`, `npm run format:check`, `npm run lint` (`--max-warnings 0`), and `npm run build` (`tsc && vite build`).
 
 ## Git and Remote Operations
 

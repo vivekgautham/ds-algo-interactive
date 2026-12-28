@@ -2,6 +2,7 @@ import { Box, CircularProgress, Container } from "@mui/material";
 import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import "./App.css";
+import ErrorBoundary from "./components/common/ErrorBoundary";
 import Footer from "./components/layout/Footer";
 import Header from "./components/layout/Header";
 
@@ -27,12 +28,14 @@ export default function App() {
     <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <Header />
       <Box component="main" sx={{ flexGrow: 1 }}>
-        <Suspense fallback={<LoadingFallback />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
+        <ErrorBoundary>
+          <Suspense fallback={<LoadingFallback />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </ErrorBoundary>
       </Box>
       <Footer />
     </Box>
