@@ -205,28 +205,6 @@ function SidebarContent({ onNavigate }: SidebarContentProps) {
           );
         })}
       </List>
-
-      <Box
-        sx={{
-          mt: "auto",
-          pt: 2,
-          px: 1.25,
-          borderTop: "1px solid",
-          borderColor: "divider",
-        }}
-      >
-        <Typography
-          variant="caption"
-          sx={{
-            color: "text.disabled",
-            fontSize: "0.68rem",
-            display: "block",
-            lineHeight: 1.5,
-          }}
-        >
-          More structures &amp; algorithms coming soon.
-        </Typography>
-      </Box>
     </Box>
   );
 }
