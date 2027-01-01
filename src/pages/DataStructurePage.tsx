@@ -1,5 +1,7 @@
+import { Stack } from "@mui/material";
 import { Navigate, useParams } from "react-router-dom";
 import DataStructureDefinition from "../components/ds/DataStructureDefinition";
+import InteractiveVisualizerTabs from "../components/ds/InteractiveVisualizerTabs";
 import { getDataStructureById } from "../data/dataStructures";
 
 export default function DataStructurePage() {
@@ -10,5 +12,10 @@ export default function DataStructurePage() {
     return <Navigate to="/" replace />;
   }
 
-  return <DataStructureDefinition meta={meta} />;
+  return (
+    <Stack spacing={3}>
+      <DataStructureDefinition meta={meta} />
+      <InteractiveVisualizerTabs id={meta.id} />
+    </Stack>
+  );
 }

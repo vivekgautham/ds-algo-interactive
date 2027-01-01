@@ -12,7 +12,6 @@ import {
 import { alpha } from "@mui/material/styles";
 import { Link as RouterLink } from "react-router-dom";
 import { APP_NAME } from "../../constants/version";
-import AppVersionBadge from "./AppVersionBadge";
 
 interface HeaderProps {
   onMenuClick?: () => void;
@@ -33,7 +32,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
         borderBottom: "1px solid",
         borderColor: "divider",
         color: "text.primary",
-        transition: "background-color 0.3s ease, border-color 0.3s ease",
       }}
     >
       <Box sx={{ px: { xs: 2, sm: 3 } }}>
@@ -42,7 +40,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
           sx={{
             minHeight: { xs: 56, sm: 62 },
             display: "flex",
-            justifyContent: "space-between",
+            justifyContent: "flex-start",
             alignItems: "center",
             gap: 2,
           }}
@@ -106,10 +104,6 @@ export default function Header({ onMenuClick }: HeaderProps) {
                 {APP_NAME}
               </Typography>
             </Box>
-          </Stack>
-
-          <Stack direction="row" spacing={1.5} alignItems="center">
-            <AppVersionBadge showVersion />
           </Stack>
         </Toolbar>
       </Box>

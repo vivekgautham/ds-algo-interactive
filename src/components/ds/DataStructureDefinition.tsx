@@ -30,7 +30,7 @@ export default function DataStructureDefinition({
   ];
 
   return (
-    <Box sx={{ maxWidth: 860 }}>
+    <Box sx={{ maxWidth: 1120 }}>
       {/* Header */}
       <Stack
         direction="row"
@@ -225,13 +225,6 @@ export default function DataStructureDefinition({
           </Stack>
         </CardContent>
       </Card>
-
-      <Typography
-        variant="caption"
-        sx={{ color: "text.disabled", fontSize: "0.72rem" }}
-      >
-        Interactive visualization will be added in an upcoming iteration.
-      </Typography>
     </Box>
   );
 }
