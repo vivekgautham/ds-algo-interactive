@@ -1,8 +1,9 @@
 import AccountTreeOutlinedIcon from "@mui/icons-material/AccountTreeOutlined";
+import MenuIcon from "@mui/icons-material/Menu";
 import {
   AppBar,
   Box,
-  Container,
+  IconButton,
   Stack,
   Toolbar,
   Typography,
@@ -13,7 +14,11 @@ import { Link as RouterLink } from "react-router-dom";
 import { APP_NAME } from "../../constants/version";
 import AppVersionBadge from "./AppVersionBadge";
 
-export default function Header() {
+interface HeaderProps {
+  onMenuClick?: () => void;
+}
+
+export default function Header({ onMenuClick }: HeaderProps) {
   const theme = useTheme();
 
   return (
@@ -31,7 +36,7 @@ export default function Header() {
         transition: "background-color 0.3s ease, border-color 0.3s ease",
       }}
     >
-      <Container maxWidth="lg">
+      <Box sx={{ px: { xs: 2, sm: 3 } }}>
         <Toolbar
           disableGutters
           sx={{
@@ -42,53 +47,72 @@ export default function Header() {
             gap: 2,
           }}
         >
-          <Box
-            component={RouterLink}
-            to="/"
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: 1.25,
-              textDecoration: "none",
-              color: "inherit",
-            }}
-          >
+          <Stack direction="row" spacing={1} alignItems="center">
+            {onMenuClick && (
+              <IconButton
+                onClick={onMenuClick}
+                size="small"
+                aria-label="open data structures menu"
+                sx={{
+                  display: { xs: "inline-flex", md: "none" },
+                  color: "text.primary",
+                  border: "1px solid",
+                  borderColor: "divider",
+                }}
+              >
+                <MenuIcon fontSize="small" />
+              </IconButton>
+            )}
+
             <Box
+              component={RouterLink}
+              to="/"
               sx={{
-                width: 34,
-                height: 34,
-                borderRadius: 2,
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                background: `linear-gradient(135deg, ${theme.palette.primary.main}22, ${theme.palette.secondary.main}22)`,
-                border: "1px solid",
-                borderColor: `${theme.palette.primary.main}55`,
-                color: "primary.main",
+                gap: 1.25,
+                textDecoration: "none",
+                color: "inherit",
               }}
             >
-              <AccountTreeOutlinedIcon fontSize="small" />
+              <Box
+                sx={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 2,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: `linear-gradient(135deg, ${theme.palette.primary.main}22, ${theme.palette.secondary.main}22)`,
+                  border: "1px solid",
+                  borderColor: `${theme.palette.primary.main}55`,
+                  color: "primary.main",
+                }}
+              >
+                <AccountTreeOutlinedIcon fontSize="small" />
+              </Box>
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWeight: 800,
+                  fontSize: { xs: "0.95rem", sm: "1.1rem" },
+                  letterSpacing: "-0.02em",
+                  background: `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.secondary.light} 100%)`,
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {APP_NAME}
+              </Typography>
             </Box>
-            <Typography
-              variant="h6"
-              sx={{
-                fontWeight: 800,
-                fontSize: { xs: "0.95rem", sm: "1.1rem" },
-                letterSpacing: "-0.02em",
-                background: `linear-gradient(135deg, ${theme.palette.primary.light} 0%, ${theme.palette.secondary.light} 100%)`,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              {APP_NAME}
-            </Typography>
-          </Box>
+          </Stack>
 
           <Stack direction="row" spacing={1.5} alignItems="center">
             <AppVersionBadge showVersion />
           </Stack>
         </Toolbar>
-      </Container>
+      </Box>
     </AppBar>
   );
 }

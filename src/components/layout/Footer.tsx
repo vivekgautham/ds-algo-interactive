@@ -1,13 +1,5 @@
 import GitHubIcon from "@mui/icons-material/GitHub";
-import {
-  Box,
-  Container,
-  Link,
-  Stack,
-  Tooltip,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { Box, Link, Stack, Tooltip, Typography, useTheme } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import {
   APP_NAME,
@@ -32,7 +24,7 @@ export default function Footer() {
         transition: "background-color 0.3s ease, border-color 0.3s ease",
       }}
     >
-      <Container maxWidth="lg">
+      <Box sx={{ px: { xs: 2, sm: 3 } }}>
         <Stack
           direction={{ xs: "column", sm: "row" }}
           justifyContent="space-between"
@@ -130,7 +122,7 @@ export default function Footer() {
             </Stack>
           </Tooltip>
         </Stack>
-      </Container>
+      </Box>
     </Box>
   );
 }
