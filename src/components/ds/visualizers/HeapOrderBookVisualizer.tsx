@@ -29,6 +29,7 @@ import {
 } from "@mui/material";
 import { alpha } from "@mui/material/styles";
 import { useMemo, useRef, useState } from "react";
+import { ORDER_BOOK_PYTHON_CODE } from "../../../data/orderBookPythonCode";
 import {
   createInitialOrderBook,
   heapExtractTop,
@@ -42,6 +43,7 @@ import {
   roundPrice,
   Trade,
 } from "../../../utils/orderBookHeap";
+import CodeBlock from "../../common/CodeBlock";
 import OperationLog, { LogEntry } from "./OperationLog";
 
 const MAX_ORDERS_PER_SIDE = 15;
@@ -1124,6 +1126,15 @@ export default function HeapOrderBookVisualizer() {
           <OperationLog entries={logs} />
         </Grid>
       </Grid>
+
+      {/* Python Reference Implementation */}
+      <Box sx={{ mt: 2.5 }}>
+        <CodeBlock
+          title="Python Implementation — OrderBook Class"
+          language="python"
+          code={ORDER_BOOK_PYTHON_CODE}
+        />
+      </Box>
     </Box>
   );
 }
