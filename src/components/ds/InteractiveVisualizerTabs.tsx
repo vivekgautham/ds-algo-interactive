@@ -73,7 +73,7 @@ export default function InteractiveVisualizerTabs({
   };
 
   return (
-    <Card sx={{ maxWidth: 1120 }}>
+    <Card sx={{ maxWidth: 1400 }}>
       <Box
         sx={{
           px: { xs: 2, sm: 3 },

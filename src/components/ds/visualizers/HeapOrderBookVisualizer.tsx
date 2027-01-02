@@ -183,7 +183,7 @@ function HeapBookPanel({
             viewBox={`0 0 ${SVG_WIDTH} ${svgHeight}`}
             sx={{
               width: "100%",
-              minWidth: 320,
+              minWidth: 240,
               height: "auto",
               display: "block",
             }}
@@ -1011,29 +1011,35 @@ export default function HeapOrderBookVisualizer() {
         </Box>
       </Stack>
 
-      {/* Dual Heaps */}
-      <Grid container spacing={2.5} sx={{ mb: 2.5 }}>
-        <Grid size={{ xs: 12, lg: 6 }}>
-          <HeapBookPanel
-            title="Bids — Max-Heap"
-            subtitle="Highest price at root (FIFO tie-break)"
-            side="bid"
-            orders={book.bids}
-            highlighted={highlightedBids}
-            onCancel={handleCancelOrder}
-          />
-        </Grid>
-        <Grid size={{ xs: 12, lg: 6 }}>
-          <HeapBookPanel
-            title="Asks — Min-Heap"
-            subtitle="Lowest price at root (FIFO tie-break)"
-            side="ask"
-            orders={book.asks}
-            highlighted={highlightedAsks}
-            onCancel={handleCancelOrder}
-          />
-        </Grid>
-      </Grid>
+      {/* Dual Heaps (side by side) */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr",
+            sm: "repeat(2, minmax(0, 1fr))",
+          },
+          gap: 2.5,
+          mb: 2.5,
+        }}
+      >
+        <HeapBookPanel
+          title="Bids — Max-Heap"
+          subtitle="Highest price at root (FIFO tie-break)"
+          side="bid"
+          orders={book.bids}
+          highlighted={highlightedBids}
+          onCancel={handleCancelOrder}
+        />
+        <HeapBookPanel
+          title="Asks — Min-Heap"
+          subtitle="Lowest price at root (FIFO tie-break)"
+          side="ask"
+          orders={book.asks}
+          highlighted={highlightedAsks}
+          onCancel={handleCancelOrder}
+        />
+      </Box>
 
       {/* Recent Trades + Operation Log */}
       <Grid container spacing={2.5}>

@@ -30,7 +30,7 @@ export default function DataStructureDefinition({
   ];
 
   return (
-    <Box sx={{ maxWidth: 1120 }}>
+    <Box sx={{ maxWidth: 1400 }}>
       {/* Header */}
       <Stack
         direction="row"
