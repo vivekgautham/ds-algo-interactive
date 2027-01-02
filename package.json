@@ -1,7 +1,7 @@
 {
   "name": "ds-algo-interactive",
   "private": true,
-  "version": "0.0.9",
+  "version": "0.0.10",
   "homepage": "https://vivekgautham.github.io/ds-algo-interactive",
   "type": "module",
   "scripts": {

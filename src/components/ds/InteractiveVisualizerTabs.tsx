@@ -12,6 +12,7 @@ import { useSearchParams } from "react-router-dom";
 import { DataStructureId } from "../../data/dataStructures";
 import DoublyLinkedListBasicVisualizer from "./visualizers/DoublyLinkedListBasicVisualizer";
 import HeapBasicVisualizer from "./visualizers/HeapBasicVisualizer";
+import HeapOrderBookVisualizer from "./visualizers/HeapOrderBookVisualizer";
 import QueueBasicVisualizer from "./visualizers/QueueBasicVisualizer";
 import SinglyLinkedListBasicVisualizer from "./visualizers/SinglyLinkedListBasicVisualizer";
 import StackBasicVisualizer from "./visualizers/StackBasicVisualizer";
@@ -21,13 +22,25 @@ interface VisualizerTab {
   label: string;
 }
 
-const VISUALIZER_TABS: VisualizerTab[] = [{ id: "basic", label: "Basic" }];
+const DEFAULT_TABS: VisualizerTab[] = [{ id: "basic", label: "Basic" }];
+
+const VISUALIZER_TABS_BY_ID: Partial<Record<DataStructureId, VisualizerTab[]>> =
+  {
+    heap: [
+      { id: "basic", label: "Basic" },
+      { id: "order-book", label: "Order Book" },
+    ],
+  };
 
 interface InteractiveVisualizerTabsProps {
   id: DataStructureId;
 }
 
-function renderBasicVisualizer(id: DataStructureId) {
+function renderTabContent(id: DataStructureId, tabId: string) {
+  if (id === "heap" && tabId === "order-book") {
+    return <HeapOrderBookVisualizer />;
+  }
+
   switch (id) {
     case "doubly-linked-list":
       return <DoublyLinkedListBasicVisualizer />;
@@ -47,10 +60,11 @@ export default function InteractiveVisualizerTabs({
 }: InteractiveVisualizerTabsProps) {
   const theme = useTheme();
   const [searchParams, setSearchParams] = useSearchParams();
+  const tabs = VISUALIZER_TABS_BY_ID[id] ?? DEFAULT_TABS;
   const tabParam = searchParams.get("tab");
-  const activeTab = VISUALIZER_TABS.some((t) => t.id === tabParam)
+  const activeTab = tabs.some((t) => t.id === tabParam)
     ? (tabParam as string)
-    : VISUALIZER_TABS[0].id;
+    : tabs[0].id;
 
   const handleTabChange = (_event: React.SyntheticEvent, nextTab: string) => {
     const next = new URLSearchParams(searchParams);
@@ -100,7 +114,7 @@ export default function InteractiveVisualizerTabs({
             },
           }}
         >
-          {VISUALIZER_TABS.map((tab) => (
+          {tabs.map((tab) => (
             <Tab
               key={tab.id}
               value={tab.id}
@@ -118,7 +132,7 @@ export default function InteractiveVisualizerTabs({
         aria-labelledby={`viz-tab-${activeTab}`}
         sx={{ p: { xs: 2, sm: 3 } }}
       >
-        {activeTab === "basic" && renderBasicVisualizer(id)}
+        {renderTabContent(id, activeTab)}
       </CardContent>
     </Card>
   );
