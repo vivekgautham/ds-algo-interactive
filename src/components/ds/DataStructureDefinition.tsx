@@ -223,6 +223,57 @@ export default function DataStructureDefinition({
               />
             ))}
           </Stack>
+
+          <Divider sx={{ my: 2.5 }} />
+
+          <Typography
+            variant="caption"
+            sx={{
+              display: "block",
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "text.secondary",
+              mb: 1.5,
+            }}
+          >
+            Real World Use Cases
+          </Typography>
+          <Stack spacing={1.25}>
+            {meta.realWorldUses.map((item) => (
+              <Box
+                key={item.title}
+                sx={{
+                  p: 1.5,
+                  borderRadius: 2,
+                  border: "1px solid",
+                  borderColor: "divider",
+                  backgroundColor: alpha(
+                    theme.palette.background.default,
+                    0.45,
+                  ),
+                }}
+              >
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontWeight: 700,
+                    color: "primary.light",
+                    mb: 0.35,
+                  }}
+                >
+                  {item.title}
+                </Typography>
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                  sx={{ fontSize: "0.82rem", lineHeight: 1.6 }}
+                >
+                  {item.description}
+                </Typography>
+              </Box>
+            ))}
+          </Stack>
         </CardContent>
       </Card>
     </Box>

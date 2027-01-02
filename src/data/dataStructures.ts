@@ -13,6 +13,11 @@ export interface ComplexityInfo {
   space: string;
 }
 
+export interface RealWorldUseCase {
+  title: string;
+  description: string;
+}
+
 export interface DataStructureMeta {
   id: DataStructureId;
   name: string;
@@ -22,6 +27,7 @@ export interface DataStructureMeta {
   definition: string;
   keyProperties: string[];
   commonUses: string[];
+  realWorldUses: RealWorldUseCase[];
   complexity: ComplexityInfo;
 }
 
@@ -46,6 +52,23 @@ export const DATA_STRUCTURES: DataStructureMeta[] = [
       "Browser back / forward navigation history",
       "Undo / redo stacks and media playlists",
       "Deque (double-ended queue) implementations",
+    ],
+    realWorldUses: [
+      {
+        title: "LRU Cache",
+        description:
+          "Paired with a hash map in databases, CDNs, and OS page caches to move accessed items to the front and evict the oldest tail entry in O(1) time.",
+      },
+      {
+        title: "Browser History Navigation",
+        description:
+          "Back and forward buttons step cleanly through visited pages via prev and next references.",
+      },
+      {
+        title: "Media Playlists",
+        description:
+          "Music and video players support next-track, previous-track, and in-place removal without shifting an array.",
+      },
     ],
     complexity: {
       peek: "O(1)",
@@ -76,6 +99,23 @@ export const DATA_STRUCTURES: DataStructureMeta[] = [
       "Heap sort",
       "Top-K elements & task scheduling",
     ],
+    realWorldUses: [
+      {
+        title: "Order Book (Matching Engine)",
+        description:
+          "Financial exchanges pair a max-heap of buy bids with a min-heap of sell asks to inspect the best price in O(1) time and update orders in O(log n).",
+      },
+      {
+        title: "Hospital ER Triage",
+        description:
+          "Patients are queued by severity score so the most critical case is always treated next regardless of arrival time.",
+      },
+      {
+        title: "Streaming Top-K & Leaderboards",
+        description:
+          "Analytics pipelines and gaming leaderboards use bounded heaps to track top-K items and running medians without sorting the full stream.",
+      },
+    ],
     complexity: {
       peek: "O(1)",
       insert: "O(log n)",
@@ -104,6 +144,23 @@ export const DATA_STRUCTURES: DataStructureMeta[] = [
       "Task & job scheduling",
       "Print spoolers & I/O buffers",
       "Rate limiting & message brokers",
+    ],
+    realWorldUses: [
+      {
+        title: "Message Brokers & Event Pipelines",
+        description:
+          "Systems like Kafka, RabbitMQ, and SQS buffer producer events and deliver them to consumers in arrival order.",
+      },
+      {
+        title: "Web Server Request Buffers",
+        description:
+          "Incoming HTTP requests and background jobs wait in FIFO queues to smooth traffic spikes and process work fairly.",
+      },
+      {
+        title: "Print Spoolers & Call Queues",
+        description:
+          "Shared printers and customer support routing serve earlier submissions first to prevent starvation.",
+      },
     ],
     complexity: {
       peek: "O(1)",
@@ -134,6 +191,23 @@ export const DATA_STRUCTURES: DataStructureMeta[] = [
       "Dynamic memory free lists",
       "Simple sequential insertion-heavy collections",
     ],
+    realWorldUses: [
+      {
+        title: "Hash Table Collision Chaining",
+        description:
+          "Buckets store colliding key-value pairs as lightweight forward-linked chains with minimal pointer overhead.",
+      },
+      {
+        title: "OS Memory Free Lists",
+        description:
+          "Memory allocators link unallocated heap blocks together in a single-pointer chain to track available space.",
+      },
+      {
+        title: "Blockchain & Version Chains",
+        description:
+          "Blocks and commit chains reference their predecessor with a single pointer to form an append-friendly history.",
+      },
+    ],
     complexity: {
       peek: "O(1)",
       insert: "O(1)",
@@ -162,6 +236,23 @@ export const DATA_STRUCTURES: DataStructureMeta[] = [
       "Undo / redo history",
       "Depth-First Search (DFS)",
       "Expression parsing & balanced parentheses",
+    ],
+    realWorldUses: [
+      {
+        title: "CPU Call Stack",
+        description:
+          "Runtimes push a frame on every function call and pop it on return to preserve local variables and execution order.",
+      },
+      {
+        title: "Text Editor Undo / Redo",
+        description:
+          "Actions are pushed onto an undo stack so Ctrl+Z always reverses the most recent edit first.",
+      },
+      {
+        title: "Compilers & Syntax Checkers",
+        description:
+          "Parsers verify balanced brackets, nested HTML/XML tags, and evaluate postfix expressions using a stack.",
+      },
     ],
     complexity: {
       peek: "O(1)",
